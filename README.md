@@ -24,11 +24,19 @@ catch after owners have signed.
 
 ## Usage
 
+Run the whole suite with one command:
+
 ```bash
-python3 -m pip install pycryptodome
+make test
+```
+
+Equivalent without make: `python3 -m pip install -r requirements.txt && python3 -m unittest discover -s tests`.
+
+The CLI:
+
+```bash
 python3 -m safetx.cli hash tx.json --chain-id 1 --safe 0x1111111111111111111111111111111111111111
 python3 -m safetx.cli sigs 0x<65-byte-record>...
-python3 -m unittest discover -s tests
 ```
 
 `tx.json` uses the field names of the Safe transaction service (`to`, `value`,
